@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Мои заказы{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+  <div>
+    <h1 class="h2 mb-1">Мои заказы</h1>
+    <p class="text-secondary mb-0">История оформленных заказов</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'order_create' %}">
+    Оформить заказ
+  </a>
+</div>
+
+{% if orders %}
+<div class="table-responsive rounded border border-secondary">
+  <table class="table table-dark table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th scope="col">№</th>
+        <th scope="col">Товар</th>
+        <th scope="col">Адрес доставки</th>
+        <th scope="col">Дата заказа</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <th scope="row">{{ order.id }}</th>
+        <td>
+          {% if order.product %}
+          <a class="link-light" href="{% url 'product_detail' order.product.id %}">
+            {{ order.product.name }}
+          </a>
+          {% else %}
+          <span class="text-secondary">Товар недоступен</span>
+          {% endif %}
+        </td>
+        <td>{{ order.delivery_address }}</td>
+        <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card bg-dark border-secondary">
+  <div class="card-body text-center py-5">
+    <h2 class="h4">Пока заказов нет</h2>
+    <p class="text-secondary mb-4">
+      Выберите товар в каталоге и оформите первый заказ.
+    </p>
+    <a class="btn btn-outline-light" href="{% url 'catalog' %}">
+      Перейти в каталог
+    </a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
